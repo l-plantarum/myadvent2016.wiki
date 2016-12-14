@@ -30,3 +30,72 @@ head(freq2)
 197   に  助詞 格助詞  6455
 
 
+consumerKey <- "xxxx"
+consumerSecret <- "xxxx"
+accessToken <- "xxxx"
+accessSecret <- "xxxx"
+
+setup_twitter_oauth(consumerKey, consumerSecret, accessToken, accessSecret)
+
+
+x2<-searchTwitter("サンタピカチュウ ピカチュウサンタ", n = 1000, lang="ja")
+y2<-twListToDF(x2)
+subset(y2,longitude!="<NA>")
+
+x<-searchTwitter("%23HolidayPikachu", n = 2500, lang="ja")
+y<-twListToDF(x)
+z<-subset(y,longitude!="<NA>",c("longitude","latitude"))
+
+library(RgoogleMaps)
+
+map = GetMap(c(lat = 35, lon = 135), # 地図の中心点を指定。緯度経度
+             zoom=6, # 地図の倍率指定
+             sensor="false", 
+             hl="ja" # 地図表示の言語を指定。
+             )
+
+PlotOnStaticMap(map) # 地図の描画
+
+PlotOnStaticMap(map,
+                lat=34.3916722,  # 点を重ねる緯度
+                lon=132.4701546, # 点を重ねる経度
+                pch=19, 
+                cex=2,
+                col = rgb(0, 0, 1, alpha=1),
+                add=TRUE # 描画済の地図に点を重ねるオプションを有効化
+                )
+PlotOnStaticMap(map,
+                lat=35.353333,  # 点を重ねる緯度
+                lon=139.53111111, # 点を重ねる経度
+                pch=19, 
+                cex=2,
+                col = rgb(0, 0, 1, alpha=1),
+                add=TRUE # 描画済の地図に点を重ねるオプションを有効化
+                )
+PlotOnStaticMap(map,
+                lat=35.5324189,  # 点を重ねる緯度
+                lon=139.7320052, # 点を重ねる経度
+                pch=19, 
+                cex=2,
+                col = rgb(0, 0, 1, alpha=1),
+                add=TRUE # 描画済の地図に点を重ねるオプションを有効化
+                )
+PlotOnStaticMap(map,
+                lat=35.67265791,  # 点を重ねる緯度
+                lon=139.73654505, # 点を重ねる経度
+                pch=19, 
+                cex=2,
+                col = rgb(0, 0, 1, alpha=1),
+                add=TRUE # 描画済の地図に点を重ねるオプションを有効化
+                )
+PlotOnStaticMap(map,
+                lat=34.8308494,  # 点を重ねる緯度
+                lon=135.4122721, # 点を重ねる経度
+                pch=19, 
+                cex=2,
+                col = rgb(0, 0, 1, alpha=1),
+                add=TRUE # 描画済の地図に点を重ねるオプションを有効化
+                )
+
+
+
