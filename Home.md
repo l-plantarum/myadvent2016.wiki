@@ -37,15 +37,13 @@ accessSecret <- "xxxx"
 
 setup_twitter_oauth(consumerKey, consumerSecret, accessToken, accessSecret)
 
-
-x2<-searchTwitter("サンタピカチュウ ピカチュウサンタ", n = 1000, lang="ja")
-y2<-twListToDF(x2)
-subset(y2,longitude!="<NA>")
+https://www.karada-good.net/analyticsr/r-170/
 
 x<-searchTwitter("%23HolidayPikachu", n = 2500, lang="ja")
 y<-twListToDF(x)
 z<-subset(y,longitude!="<NA>",c("longitude","latitude"))
-
+long=as.numeric(z$longitude)
+lat=as.numeric(z$latitude)
 library(RgoogleMaps)
 
 map = GetMap(c(lat = 35, lon = 135), # 地図の中心点を指定。緯度経度
@@ -57,45 +55,11 @@ map = GetMap(c(lat = 35, lon = 135), # 地図の中心点を指定。緯度経�
 PlotOnStaticMap(map) # 地図の描画
 
 PlotOnStaticMap(map,
-                lat=34.3916722,  # 点を重ねる緯度
-                lon=132.4701546, # 点を重ねる経度
+                lat=lat,  # 点を重ねる緯度
+                lon=long, # 点を重ねる経度
                 pch=19, 
                 cex=2,
-                col = rgb(0, 0, 1, alpha=1),
+                col = rgb(1, 0, 0, alpha=1),
                 add=TRUE # 描画済の地図に点を重ねるオプションを有効化
                 )
-PlotOnStaticMap(map,
-                lat=35.353333,  # 点を重ねる緯度
-                lon=139.53111111, # 点を重ねる経度
-                pch=19, 
-                cex=2,
-                col = rgb(0, 0, 1, alpha=1),
-                add=TRUE # 描画済の地図に点を重ねるオプションを有効化
-                )
-PlotOnStaticMap(map,
-                lat=35.5324189,  # 点を重ねる緯度
-                lon=139.7320052, # 点を重ねる経度
-                pch=19, 
-                cex=2,
-                col = rgb(0, 0, 1, alpha=1),
-                add=TRUE # 描画済の地図に点を重ねるオプションを有効化
-                )
-PlotOnStaticMap(map,
-                lat=35.67265791,  # 点を重ねる緯度
-                lon=139.73654505, # 点を重ねる経度
-                pch=19, 
-                cex=2,
-                col = rgb(0, 0, 1, alpha=1),
-                add=TRUE # 描画済の地図に点を重ねるオプションを有効化
-                )
-PlotOnStaticMap(map,
-                lat=34.8308494,  # 点を重ねる緯度
-                lon=135.4122721, # 点を重ねる経度
-                pch=19, 
-                cex=2,
-                col = rgb(0, 0, 1, alpha=1),
-                add=TRUE # 描画済の地図に点を重ねるオプションを有効化
-                )
-
-
 
